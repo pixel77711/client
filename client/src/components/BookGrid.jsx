@@ -1,4 +1,4 @@
-
+import BookCard from './BookCard'
 import { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -43,16 +43,12 @@ function BookGrid({ search, genreId }) {
     return <p>No books found.</p>;
   }
 
+
   return (
-    <div>
+    <div className="book-grid">
       {books.map((book) => (
-        <div key={book.id}>
-          <h2>{book.title}</h2>
-          <p>Author: {book.author}</p>
-        </div>
+        <BookCard key={book.id} book={book} />
       ))}
     </div>
-  );
-}
-
-export default BookGrid;
+  )
+  
